@@ -1,48 +1,107 @@
-# ColorVibe
+<p align="center">
+  <img src="images/hero.png" alt="ColorVibe — every project gets its own color" width="100%">
+</p>
 
-**ColorVibe** es una extensión para Visual Studio Code que te permite personalizar fácilmente los colores de las barras de la interfaz, como la barra lateral, la barra superior, la barra inferior y la barra de actividad. Dale un toque único a tu entorno de desarrollo con colores predefinidos o personalizados.
+<p align="center">
+  <b>Every project gets its own color. Spot the right window instantly.</b><br>
+  <a href="README.es.md">Leer en español</a>
+</p>
 
-## Características
+---
 
-- Cambia el color de:
-  - **Barra lateral** (Side Bar)
-  - **Barra superior** (Title Bar)
-  - **Barra inferior** (Status Bar)
-  - **Barra de actividad** (Activity Bar)
-- Selecciona entre una lista de colores predefinidos o introduce un color personalizado en formato HEX.
-- Configuración específica para cada área de trabajo o global, dependiendo de tus necesidades.
+Juggling a frontend, an API and a side project in three VS Code windows? **ColorVibe** detects what each project is built with and paints its title bar, activity bar and status bar to match, so you always know where you are at a glance.
 
-## Comandos Disponibles
+## Features
 
-- `Color Vibe: Todas las barras`  
-  Cambia el color de todas las barras de la interfaz al mismo tiempo.
+- **Automatic project detection.** Recognizes Angular, Astro, Vue, React, Node.js, TypeScript, JavaScript, Python, Go, Rust, PHP, Java, .NET and Dart/Flutter, and offers to apply the right color when you open a folder.
+- **Live preview.** Browse colors and watch the window change as you move through the list. Press <kbd>Esc</kbd> and everything goes back to how it was.
+- **Four styles.** *Vibrant* uses the brand color. *Aurora* gives each bar a neighboring hue, so the window frame reads as a gradient. *Soft* is a deeper, calmer tone, and *Midnight* a dark tint with the brand color as an accent.
+- **Light and dark themes.** Styles adapt when you switch themes: Soft and Midnight become light tints on light themes. High contrast themes are left untouched, for accessibility.
+- **Accent details.** Thin lines in the project color under the title bar, beside the activity bar and above the status bar, plus the window border, active tab and progress bar.
+- **Find it in the taskbar.** Optionally add a colored square and the project type to the window title, which shows up in the taskbar and in <kbd>Alt</kbd>+<kbd>Tab</kbd>.
+- **Danger mode.** Optional: on branches like `production` or `release/*`, or over SSH, the status bar and the window border turn red.
+- **Team colors and folder rules.** Commit a `.colorvibe.json` file so everyone sees the same color, or color your own folders with rules.
+- **Always readable.** Text color is calculated automatically, and every built-in color meets WCAG AA contrast (4.5:1) on every bar, in every style, in light and dark themes.
+- **Respects your setup.** ColorVibe only touches the keys it owns in `workbench.colorCustomizations`, and restores your own colors when danger mode ends.
 
-- `Color Vibe: Barra lateral`  
-  Personaliza el color de la barra lateral.
+## Getting started
 
-- `Color Vibe: Barra Superior`  
-  Cambia el color de la barra superior.
+1. Open a project folder. ColorVibe detects the stack and asks whether to apply its color.
+2. Or open the Command Palette (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and run **ColorVibe: Choose Project Color**.
+3. Take the guided tour with **ColorVibe: Open Getting Started**.
 
-- `Color Vibe: Barra Inferior`  
-  Personaliza el color de la barra inferior.
+| Command | What it does |
+|---|---|
+| `ColorVibe: Choose Project Color` | Opens the picker for the areas set in `colorvibe.areas` |
+| `ColorVibe: Choose Style` | Compare Vibrant, Aurora, Soft and Midnight with a live preview |
+| `ColorVibe: Detect Project and Apply Color` | Detects the stack and applies its color immediately |
+| `ColorVibe: Paint All Bars` / `Title Bar` / `Activity Bar` / `Status Bar` | Paints a specific area |
+| `ColorVibe: Configure Window Title` | Adds the project color to the window title |
+| `ColorVibe: Share Color with Team (.colorvibe.json)` | Creates a team file with the current color |
+| `ColorVibe: Restore Original Colors` | Removes every color ColorVibe added |
 
-## Instalación
+## Danger mode
 
-1. Descarga e instala la extensión desde el [Marketplace de Visual Studio Code](https://marketplace.visualstudio.com/).
-2. Activa los comandos desde la paleta de comandos (`Ctrl+Shift+P` o `Cmd+Shift+P` en macOS).
+Danger mode is off by default. Turn it on, and it watches the branches `production`, `prod`, `release/*` and `hotfix/*`. Adjust the list, or add remote connections:
 
-## Uso
+```json
+"colorvibe.danger.enabled": true,
+"colorvibe.danger.branches": ["main", "production", "release/*"],
+"colorvibe.danger.remotes": ["ssh-remote"]
+```
 
-1. Abre la paleta de comandos (`Ctrl+Shift+P` o `Cmd+Shift+P`).
-2. Escribe el nombre del comando que deseas ejecutar, como `Color Vibe: Barra lateral`.
-3. Selecciona un color de la lista o introduce un color personalizado en formato HEX.
-4. ¡Disfruta de tu entorno de desarrollo personalizado!
+The project color stays on the title bar and activity bar, so you still know which project you're in.
 
-## Contribuciones
+## Team colors and folder rules
 
-Si deseas contribuir al desarrollo de **ColorVibe**, puedes hacerlo a través del repositorio oficial en GitHub:  
-[Repositorio de ColorVibe](https://github.com/khevingm/color_vibe)
+Add `.colorvibe.json` to the root of a repository and the whole team gets the same color (with autocompletion while you edit it):
 
-## Licencia
+```json
+{ "preset": "react", "style": "aurora", "label": "Storefront" }
+```
 
-Este proyecto está licenciado bajo la [MIT License](https://opensource.org/licenses/MIT).
+Use `"color": "#0E5E6F"` instead of `preset` for a custom brand color. To color your own folders, use rules in your user settings:
+
+```json
+"colorvibe.rules": [
+  { "folder": "**/client-acme*", "color": "#FF6600", "label": "ACME" },
+  { "folder": "D:/work/**", "preset": "typescript", "style": "midnight" }
+]
+```
+
+Priority: your own choice in the picker, then `.colorvibe.json`, then folder rules.
+
+## Settings
+
+| Setting | Default | Description |
+|---|---|---|
+| `colorvibe.autoDetect` | `"ask"` | `ask`, `apply` automatically, or `off` |
+| `colorvibe.style` | `"vibrant"` | `vibrant`, `aurora`, `soft` or `midnight` |
+| `colorvibe.accentDetails` | `"auto"` | `auto` (on for every style except Vibrant), `always` or `never` |
+| `colorvibe.areas` | all | Any of `titleBar`, `activityBar`, `statusBar` |
+| `colorvibe.windowTitle` | `"off"` | `off`, `emoji` or `emojiAndName` |
+| `colorvibe.danger.enabled` | `false` | Turn danger mode on or off |
+| `colorvibe.danger.branches` | see above | Branches that activate danger mode (`*` patterns allowed) |
+| `colorvibe.danger.remotes` | `[]` | Remote connections that activate it: `ssh-remote`, `wsl`, `dev-container`… |
+| `colorvibe.danger.color` | `"#D32F2F"` | Danger mode color |
+| `colorvibe.rules` | `[]` | Colors by folder |
+| `colorvibe.projectColors` | `{}` | Your own color per stack, e.g. `{ "react": "#0E5E6F" }` |
+| `colorvibe.respectHighContrast` | `true` | Pause colors on high contrast themes |
+| `colorvibe.livePreview` | `true` | Preview colors while browsing the list |
+| `colorvibe.showStatusBarItem` | `true` | Show the current color in the status bar |
+
+## Good to know
+
+- **Where colors are stored.** Colors are saved in the workspace settings (`.vscode/settings.json`, or the `.code-workspace` file for multi-root workspaces), so each window keeps its own color. If your team commits `.vscode/settings.json`, use `.colorvibe.json` instead to share the color without sharing your settings.
+- **Title bar on Windows and Linux.** The title bar and window border can only be colored when `window.titleBarStyle` is set to `custom`. ColorVibe lets you know and links to the setting.
+- **Why no real gradients?** VS Code only accepts solid colors for its bars. Aurora gets the gradient look by giving each bar its own hue, without patching VS Code's files.
+- **Also on Open VSX**, for Cursor, Windsurf and VSCodium.
+- **Upgrading from 1.x.** The old commands keep working, so your keyboard shortcuts won't break.
+
+## Feedback
+
+Found a bug or want your stack detected? [Open an issue](https://github.com/khevingm/color_vibe/issues).
+
+## License
+
+[MIT](LICENSE.md)

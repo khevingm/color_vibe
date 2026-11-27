@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ColorVibe project color",
+  "description": "Shared project color for ColorVibe. Commit this file so your whole team sees the same color.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "javascript",
+        "typescript",
+        "node",
+        "react",
+        "angular",
+        "vue",
+        "astro",
+        "python",
+        "go",
+        "rust",
+        "php",
+        "java",
+        "dotnet",
+        "dart"
+      ],
+      "description": "Built-in color of a technology. The final tone depends on the style and the theme."
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+      "format": "color-hex",
+      "description": "Custom brand color in HEX, used instead of preset."
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "vibrant",
+        "aurora",
+        "soft",
+        "midnight"
+      ],
+      "description": "Style for everyone. If omitted, each person's own style is used."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name shown in the status bar and the window title."
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "preset"
+      ]
+    },
+    {
+      "required": [
+        "color"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}

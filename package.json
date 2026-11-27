@@ -1,41 +1,461 @@
 {
   "name": "colorvibe",
-  "displayName": "Color Vibe",
-  "description": "Personaliza los colores de las barras en VS Code.",
-  "repository": {
-    "url": "https://github.com/khevingm/color_vibe",
-    "directory": "colorvibe",
-    "type": "git"
-  },
-  "license": "MIT",
+  "displayName": "ColorVibe — Project Window Colors",
+  "description": "%description%",
+  "version": "2.0.0",
   "publisher": "khevingm",
-  "version": "1.0.0",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0C0C12",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khevingm/color_vibe"
+  },
+  "bugs": {
+    "url": "https://github.com/khevingm/color_vibe/issues"
+  },
+  "homepage": "https://github.com/khevingm/color_vibe#readme",
   "engines": {
     "vscode": "^1.98.0"
   },
   "categories": [
     "Themes",
+    "Visualization",
     "Other"
   ],
-  "icon": "images/icon.png",
+  "keywords": [
+    "color",
+    "colors",
+    "workspace",
+    "window",
+    "title bar",
+    "status bar",
+    "activity bar",
+    "project",
+    "theme",
+    "customize",
+    "multiple windows",
+    "react",
+    "angular",
+    "python"
+  ],
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:mi-extension.cambiarColorTodasLasBarras",
+    "onCommand:mi-extension.cambiarColorBarraLateral",
+    "onCommand:mi-extension.cambiarColorBarraSuperior",
+    "onCommand:mi-extension.cambiarColorBarraInferior"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "mi-extension.cambiarColorTodasLasBarras",
-        "title": "Color Vibe: Todas las barras"
+        "command": "colorvibe.pick",
+        "title": "%command.pick%",
+        "category": "ColorVibe",
+        "icon": "$(symbol-color)"
       },
       {
-        "command": "mi-extension.cambiarColorBarraLateral",
-        "title": "Color Vibe: Barra lateral"
+        "command": "colorvibe.chooseStyle",
+        "title": "%command.chooseStyle%",
+        "category": "ColorVibe"
       },
       {
-        "command": "mi-extension.cambiarColorBarraSuperior",
-        "title": "Color Vibe: Barra Superior"
+        "command": "colorvibe.applyDetected",
+        "title": "%command.applyDetected%",
+        "category": "ColorVibe"
       },
       {
-        "command": "mi-extension.cambiarColorBarraInferior",
-        "title": "Color Vibe: Barra Inferior"
+        "command": "colorvibe.paintAll",
+        "title": "%command.paintAll%",
+        "category": "ColorVibe"
+      },
+      {
+        "command": "colorvibe.paintActivityBar",
+        "title": "%command.paintActivityBar%",
+        "category": "ColorVibe"
+      },
+      {
+        "command": "colorvibe.paintTitleBar",
+        "title": "%command.paintTitleBar%",
+        "category": "ColorVibe"
+      },
+      {
+        "command": "colorvibe.paintStatusBar",
+        "title": "%command.paintStatusBar%",
+        "category": "ColorVibe"
+      },
+      {
+        "command": "colorvibe.configureWindowTitle",
+        "title": "%command.configureWindowTitle%",
+        "category": "ColorVibe"
+      },
+      {
+        "command": "colorvibe.shareWithTeam",
+        "title": "%command.shareWithTeam%",
+        "category": "ColorVibe"
+      },
+      {
+        "command": "colorvibe.reset",
+        "title": "%command.reset%",
+        "category": "ColorVibe"
+      },
+      {
+        "command": "colorvibe.openGettingStarted",
+        "title": "%command.openGettingStarted%",
+        "category": "ColorVibe"
+      }
+    ],
+    "configuration": {
+      "title": "ColorVibe",
+      "properties": {
+        "colorvibe.autoDetect": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "apply",
+            "off"
+          ],
+          "enumDescriptions": [
+            "%config.autoDetect.ask%",
+            "%config.autoDetect.apply%",
+            "%config.autoDetect.off%"
+          ],
+          "default": "ask",
+          "description": "%config.autoDetect%"
+        },
+        "colorvibe.style": {
+          "type": "string",
+          "enum": [
+            "vibrant",
+            "aurora",
+            "soft",
+            "midnight"
+          ],
+          "enumDescriptions": [
+            "%config.style.vibrant%",
+            "%config.style.aurora%",
+            "%config.style.soft%",
+            "%config.style.midnight%"
+          ],
+          "default": "vibrant",
+          "description": "%config.style%"
+        },
+        "colorvibe.accentDetails": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "enumDescriptions": [
+            "%config.accentDetails.auto%",
+            "%config.accentDetails.always%",
+            "%config.accentDetails.never%"
+          ],
+          "default": "auto",
+          "markdownDescription": "%config.accentDetails%"
+        },
+        "colorvibe.areas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "titleBar",
+              "activityBar",
+              "statusBar"
+            ],
+            "enumDescriptions": [
+              "%config.areas.titleBar%",
+              "%config.areas.activityBar%",
+              "%config.areas.statusBar%"
+            ]
+          },
+          "uniqueItems": true,
+          "default": [
+            "titleBar",
+            "activityBar",
+            "statusBar"
+          ],
+          "description": "%config.areas%"
+        },
+        "colorvibe.livePreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.livePreview%"
+        },
+        "colorvibe.showStatusBarItem": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.showStatusBarItem%"
+        },
+        "colorvibe.projectColors": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": false,
+          "properties": {
+            "javascript": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.javascript%"
+            },
+            "typescript": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.typescript%"
+            },
+            "node": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.node%"
+            },
+            "react": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.react%"
+            },
+            "angular": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.angular%"
+            },
+            "vue": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.vue%"
+            },
+            "astro": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.astro%"
+            },
+            "python": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.python%"
+            },
+            "go": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.go%"
+            },
+            "rust": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.rust%"
+            },
+            "php": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.php%"
+            },
+            "java": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.java%"
+            },
+            "dotnet": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.dotnet%"
+            },
+            "dart": {
+              "type": "string",
+              "format": "color-hex",
+              "description": "%config.projectColors.dart%"
+            }
+          },
+          "markdownDescription": "%config.projectColors%"
+        },
+        "colorvibe.windowTitle": {
+          "type": "string",
+          "enum": [
+            "off",
+            "emoji",
+            "emojiAndName"
+          ],
+          "enumDescriptions": [
+            "%config.windowTitle.off%",
+            "%config.windowTitle.emoji%",
+            "%config.windowTitle.emojiAndName%"
+          ],
+          "default": "off",
+          "markdownDescription": "%config.windowTitle%"
+        },
+        "colorvibe.rules": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "%config.rules%",
+          "items": {
+            "type": "object",
+            "required": [
+              "folder"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "folder": {
+                "type": "string",
+                "description": "%config.rules.folder%"
+              },
+              "preset": {
+                "type": "string",
+                "enum": [
+                  "javascript",
+                  "typescript",
+                  "node",
+                  "react",
+                  "angular",
+                  "vue",
+                  "astro",
+                  "python",
+                  "go",
+                  "rust",
+                  "php",
+                  "java",
+                  "dotnet",
+                  "dart"
+                ],
+                "description": "%config.rules.preset%"
+              },
+              "color": {
+                "type": "string",
+                "format": "color-hex",
+                "description": "%config.rules.color%"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "vibrant",
+                  "aurora",
+                  "soft",
+                  "midnight"
+                ],
+                "description": "%config.rules.style%"
+              },
+              "label": {
+                "type": "string",
+                "description": "%config.rules.label%"
+              }
+            }
+          }
+        },
+        "colorvibe.danger.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.danger.enabled%"
+        },
+        "colorvibe.danger.branches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "production",
+            "prod",
+            "release/*",
+            "hotfix/*"
+          ],
+          "markdownDescription": "%config.danger.branches%"
+        },
+        "colorvibe.danger.remotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "examples": [
+              "ssh-remote",
+              "wsl",
+              "dev-container",
+              "codespaces"
+            ]
+          },
+          "default": [],
+          "markdownDescription": "%config.danger.remotes%"
+        },
+        "colorvibe.danger.color": {
+          "type": "string",
+          "format": "color-hex",
+          "default": "#D32F2F",
+          "description": "%config.danger.color%"
+        },
+        "colorvibe.respectHighContrast": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.respectHighContrast%"
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": ".colorvibe.json",
+        "url": "./schemas/colorvibe.schema.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "colorvibe.gettingStarted",
+        "title": "%walkthrough.title%",
+        "description": "%walkthrough.description%",
+        "steps": [
+          {
+            "id": "color",
+            "title": "%walkthrough.color.title%",
+            "description": "%walkthrough.color.description%",
+            "media": {
+              "image": "media/walkthrough/color.svg",
+              "altText": "%walkthrough.color.alt%"
+            },
+            "completionEvents": [
+              "onCommand:colorvibe.pick",
+              "onCommand:colorvibe.applyDetected"
+            ]
+          },
+          {
+            "id": "style",
+            "title": "%walkthrough.style.title%",
+            "description": "%walkthrough.style.description%",
+            "media": {
+              "image": "media/walkthrough/styles.svg",
+              "altText": "%walkthrough.style.alt%"
+            },
+            "completionEvents": [
+              "onCommand:colorvibe.chooseStyle",
+              "onSettingChanged:colorvibe.style"
+            ]
+          },
+          {
+            "id": "title",
+            "title": "%walkthrough.title.title%",
+            "description": "%walkthrough.title.description%",
+            "media": {
+              "image": "media/walkthrough/title.svg",
+              "altText": "%walkthrough.title.alt%"
+            },
+            "completionEvents": [
+              "onSettingChanged:colorvibe.windowTitle"
+            ]
+          },
+          {
+            "id": "danger",
+            "title": "%walkthrough.danger.title%",
+            "description": "%walkthrough.danger.description%",
+            "media": {
+              "image": "media/walkthrough/danger.svg",
+              "altText": "%walkthrough.danger.alt%"
+            }
+          },
+          {
+            "id": "team",
+            "title": "%walkthrough.team.title%",
+            "description": "%walkthrough.team.description%",
+            "media": {
+              "markdown": "media/walkthrough/team.md"
+            }
+          }
+        ]
       }
     ]
   },
@@ -51,7 +471,12 @@
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "test:unit": "npm run compile-tests && mocha --ui tdd \"out/test/*.test.js\"",
+    "vsix": "npx --yes @vscode/vsce@3 package",
+    "publish:marketplace": "npx --yes @vscode/vsce@3 publish",
+    "publish:openvsx": "npx --yes ovsx@0.10 publish",
+    "media:walkthrough": "npm run compile-tests && node images/source/walkthrough.js"
   },
   "devDependencies": {
     "@types/vscode": "^1.98.0",

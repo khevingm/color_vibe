@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Fuente de images/hero.png. Se renderiza a 1280x640 con escala 2x. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% 20%, rgba(124, 92, 255, 0.18), transparent 60%),
+      radial-gradient(700px 500px at 70% 100%, rgba(255, 79, 139, 0.14), transparent 60%),
+      #0C0C12;
+    color: #F5F5F7;
+    position: relative;
+  }
+  .copy { position: absolute; left: 80px; top: 150px; width: 470px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; letter-spacing: 0.02em; color: #C9C9D6;
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 6px 14px;
+    background: rgba(255,255,255,0.04);
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg,#7C5CFF,#FF4F8B,#FFB547); }
+  h1 {
+    margin-top: 26px; font-size: 84px; font-weight: 700; letter-spacing: -0.035em; line-height: 1;
+  }
+  h1 span { background: linear-gradient(100deg,#9D86FF 0%,#FF4F8B 55%,#FFB547 100%); -webkit-background-clip: text; color: transparent; }
+  .tag { margin-top: 22px; font-size: 30px; font-weight: 500; letter-spacing: -0.01em; color: #E8E8EF; line-height: 1.25; }
+  .features { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; color: #A9A9B8; }
+  .features div { display: flex; align-items: center; gap: 12px; }
+  .features b { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; color: #fff;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+
+  .win {
+    position: absolute; width: 560px; height: 340px; border-radius: 14px; overflow: hidden;
+    display: grid; grid-template-rows: 32px 1fr 24px; grid-template-columns: 46px 150px 1fr;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+    background: #101016;
+  }
+  .title { grid-column: 1 / -1; display: flex; align-items: center; padding: 0 14px; gap: 7px; font-size: 13px; }
+  .title .dot { width: 11px; height: 11px; border-radius: 50%; background: currentColor; opacity: 0.35; }
+  .title .name { flex: 1; text-align: center; margin-right: 40px; opacity: 0.9; }
+  .activity { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 14px; position: relative; }
+  .activity span { width: 20px; height: 20px; border-radius: 5px; border: 2px solid currentColor; opacity: 0.55; }
+  .activity span.on { opacity: 1; }
+  .activity .bar { position: absolute; left: 0; top: 14px; width: 2px; height: 20px; }
+  .side { background: #15151D; padding: 14px 12px; display: flex; flex-direction: column; gap: 9px; }
+  .side i { display: block; height: 7px; border-radius: 4px; background: rgba(255,255,255,0.14); }
+  .editor { padding: 18px 20px; display: flex; flex-direction: column; gap: 11px; }
+  .editor div { display: flex; gap: 8px; }
+  .editor i { display: block; height: 8px; border-radius: 4px; }
+  .status { grid-column: 1 / -1; display: flex; align-items: center; font-size: 12px; gap: 14px; }
+  .status .remote { height: 100%; padding: 0 12px; display: flex; align-items: center; font-weight: 600; }
+  .status .right { margin-left: auto; padding-right: 14px; display: flex; gap: 14px; }
+  .chip {
+    position: absolute; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 999px; background: rgba(12,12,18,0.85); border: 1px solid rgba(255,255,255,0.14);
+    color: #E8E8EF; backdrop-filter: blur(6px);
+  }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="pill"><i></i>Visual Studio Code extension</div>
+    <h1>Color<span>Vibe</span></h1>
+    <p class="tag">Every project gets its own color.<br>Spot the right window instantly.</p>
+    <div class="features">
+      <div><b>✦</b>Detects React, Angular, Python, Go and more</div>
+      <div><b>◐</b>Live preview · Aurora, Vibrant, Soft &amp; Midnight</div>
+      <div><b>A</b>Automatic, WCAG-compliant text contrast</div>
+    </div>
+  </div>
+
+  <div id="windows"></div>
+
+<script>
+  const windows = [
+    // Colores calculados por la extensión (estilo + detalles de acento).
+    { name: "ml-pipeline — Python", title: "#294B67", activity: "#294B67", status: "#294B67", accent: "#306998", detail: "#4F80A7", style: "Soft", x: 590, y: 46 },
+    { name: "dashboard — React", title: "#13272C", activity: "#13272C", status: "#13272C", accent: "#187388", detail: "#3B889A", style: "Midnight", x: 640, y: 164 },
+    { name: "api — TypeScript", title: "#2D6DB5", activity: "#2D3BB5", status: "#512DB5", accent: null, detail: "#8C93D6", style: "Aurora", x: 690, y: 282 },
+  ];
+  const code = [
+    [["#C792EA", 46], ["#82AAFF", 90], ["#89DDFF", 18]],
+    [["#ffffff33", 24], ["#F78C6C", 70], ["#C3E88D", 110]],
+    [["#ffffff33", 24], ["#82AAFF", 56], ["#ffffff55", 130]],
+    [["#ffffff33", 48], ["#C3E88D", 150]],
+    [["#ffffff33", 48], ["#FFCB6B", 60], ["#ffffff55", 90]],
+    [["#ffffff33", 24], ["#89DDFF", 30]],
+    [["#C792EA", 60], ["#82AAFF", 70]],
+    [["#ffffff33", 24], ["#ffffff55", 170]],
+  ];
+  const root = document.getElementById("windows");
+  windows.forEach((w, i) => {
+    const fg = "#F5F5F7";
+    const accent = w.accent || fg;
+    const el = document.createElement("div");
+    el.className = "win";
+    el.style.left = w.x + "px";
+    el.style.top = w.y + "px";
+    el.style.zIndex = i + 1;
+    el.innerHTML = `
+      <div class="title" style="background:${w.title};color:${fg};box-shadow:inset 0 -1px 0 ${w.detail}">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="name">${w.name}</span>
+      </div>
+      <div class="activity" style="background:${w.activity};color:${fg};box-shadow:inset -1px 0 0 ${w.detail}8C">
+        <div class="bar" style="background:${accent}"></div>
+        <span class="on"></span><span></span><span></span><span></span>
+      </div>
+      <div class="side">${[70, 85, 55, 90, 60, 75, 50].map((p, j) => `<i style="width:${p}%;margin-left:${j % 3 ? 10 : 0}px"></i>`).join("")}</div>
+      <div class="editor">${code.map((line) => `<div>${line.map(([c, wd]) => `<i style="background:${c};width:${wd}px"></i>`).join("")}</div>`).join("")}</div>
+      <div class="status" style="background:${w.status};color:${fg};box-shadow:inset 0 1px 0 ${w.detail}">
+        <span class="remote" style="background:${w.accent || "rgba(255,255,255,0.12)"}">⟩⟨</span>
+        <span>⎇ main</span><span>✓ 0</span>
+        <span class="right"><span>UTF-8</span><span>◐ ${w.name.split("— ")[1]}</span></span>
+      </div>
+      <div style="position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px ${w.detail};pointer-events:none"></div>`;
+    root.appendChild(el);
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.textContent = w.style;
+    chip.style.left = w.x + 560 - 110 + "px";
+    chip.style.top = w.y - 14 + "px";
+    chip.style.zIndex = 10;
+    root.appendChild(chip);
+  });
+</script>
+</body>
+</html>

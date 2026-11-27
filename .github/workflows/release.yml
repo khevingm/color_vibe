@@ -1,0 +1,45 @@
+name: Release
+
+# Publica en el Visual Studio Marketplace y en Open VSX al subir un tag v*,
+# por ejemplo: git tag v2.0.0 && git push origin v2.0.0
+#
+# Secretos necesarios (Settings → Secrets and variables → Actions):
+#   VSCE_PAT  token de Azure DevOps con permiso Marketplace → Manage
+#   OVSX_PAT  token de https://open-vsx.org/user-settings/tokens
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check that the tag matches package.json
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+            exit 1
+          fi
+      - run: npm run check-types && npm run lint && npm run test:unit
+      - name: Package
+        run: npx --yes @vscode/vsce@3 package --out colorvibe.vsix
+      - name: Publish to Visual Studio Marketplace
+        run: npx --yes @vscode/vsce@3 publish --packagePath colorvibe.vsix
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      - name: Publish to Open VSX
+        run: npx --yes ovsx@0.10 publish colorvibe.vsix
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: colorvibe.vsix
+          generate_release_notes: true
