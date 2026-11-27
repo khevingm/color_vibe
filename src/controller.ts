@@ -15,7 +15,7 @@ import {
 } from "./choice";
 import { colorEmoji, normalizeHex } from "./colors";
 import { DangerMonitor } from "./danger";
-import { BarColor, COLOR_STYLES, findPresetByBackground, styleColor } from "./presets";
+import { BarColor, COLOR_STYLES, ColorStyle, findPresetByBackground, styleColor } from "./presets";
 import { readTeamConfig } from "./team";
 import { currentBackground, readCustomizations, settings, themeKind, themeVariant, writer } from "./workspace";
 
@@ -124,6 +124,22 @@ export class ColorVibeController implements vscode.Disposable {
     }
     await this.state.update(CHOICES_KEY, manual);
     await this.refresh();
+  }
+
+  /** Fija el estilo en las elecciones manuales con HEX propio de esas zonas. */
+  async applyStyleToCustomChoices(areas: readonly Area[], style: ColorStyle): Promise<void> {
+    const manual = { ...this.manual() };
+    let changed = false;
+    for (const area of areas) {
+      const own = manual[area];
+      if (own?.hex && !own.preset && own.style !== style) {
+        manual[area] = { ...own, style };
+        changed = true;
+      }
+    }
+    if (changed) {
+      await this.state.update(CHOICES_KEY, manual);
+    }
   }
 
   async clearChoice(areas: readonly Area[]): Promise<void> {

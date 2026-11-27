@@ -130,9 +130,12 @@ async function paint(command: PaintCommand): Promise<void> {
     target: command.target(),
     areas,
     detectedId: await detectWorkspaceProject(),
+    currentChoice: controller.primaryChoice(),
     swatches,
     startWithStyles: command.startWithStyles,
-    finishOnStyle: command.startWithStyles && controller.hasEffectiveChoice(),
+    // Con un color ya elegido, elegir un estilo lo aplica enseguida; si no, se
+    // vuelve a la lista para elegir el color.
+    finishOnStyle: controller.hasEffectiveChoice(),
   });
   if (result) {
     await applyResult(areas, result);
@@ -149,6 +152,8 @@ async function applyResult(areas: readonly Area[], result: PickResult): Promise<
     await settings.setStyle(result.style);
   }
   if (result.kind === "style") {
+    // Un HEX propio se respeta tal cual hasta que se elige un estilo para él.
+    await controller.applyStyleToCustomChoices(areas, result.style);
     await controller.refresh();
     flash(vscode.l10n.t("Style: {0}", styleLabel(result.style)));
     return;

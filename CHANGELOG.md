@@ -2,6 +2,12 @@
 
 All notable changes to ColorVibe are documented in this file.
 
+## [2.0.1]
+
+### Fixed
+- Choosing a new style from the color list now applies it right away. Before, the style only previewed for a moment and then went back to the previous one.
+- Custom HEX colors now follow the style you choose for them. The style preview also uses your actual color instead of a different preset.
+
 ## [2.0.0]
 
 A complete redesign: ColorVibe now detects your project and colors the window for you.

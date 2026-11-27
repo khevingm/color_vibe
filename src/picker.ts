@@ -1,9 +1,9 @@
 import * as vscode from "vscode";
 import { Area } from "./areas";
 import { normalizeHex } from "./colors";
-import { BarColor, COLOR_STYLES, ColorStyle, StyledPreset } from "./presets";
+import { BarColor, COLOR_STYLES, ColorStyle, StyledPreset, styleColor } from "./presets";
 import { Swatches } from "./swatches";
-import { currentBackground, readCustomizations, settings, writeColors, writer } from "./workspace";
+import { currentBackground, readCustomizations, settings, themeVariant, writeColors, writer } from "./workspace";
 
 /** `style` es el estilo elegido en el selector; se guarda solo al confirmar. */
 export type PickResult =
@@ -16,6 +16,8 @@ export interface PickOptions {
   target: string;
   areas: readonly Area[];
   detectedId?: string;
+  /** Color elegido ahora (preset o HEX); se usa para enfocar y previsualizar estilos. */
+  currentChoice?: { preset?: string; hex?: string };
   swatches: Swatches;
   /** Abre directamente la vista de estilos. */
   startWithStyles?: boolean;
@@ -99,13 +101,23 @@ export async function pickColor(options: PickOptions): Promise<PickResult | unde
   let view: "colors" | "styles" = "colors";
   /** Preset que se usa para previsualizar los estilos. */
   let focusId: string | undefined =
-    settings.presets(style).find((p) => p.color.background === current)?.id ?? detectedId;
+    options.currentChoice?.preset ??
+    settings.presets(style).find((p) => p.color.background === current)?.id ??
+    detectedId;
+  /** Color propio elegido antes; los estilos se previsualizan sobre él. */
+  let focusHex: string | undefined = options.currentChoice?.preset
+    ? undefined
+    : normalizeHex(options.currentChoice?.hex ?? "");
 
   const presetsFor = (s: ColorStyle) => settings.presets(s);
   const focusPreset = (s: ColorStyle) => {
     const presets = presetsFor(s);
     return presets.find((p) => p.id === focusId) ?? presets[0];
   };
+  /** Color con el que se previsualiza cada estilo: el HEX propio o el preset enfocado. */
+  const focusColor = (s: ColorStyle): BarColor =>
+    focusHex ? styleColor(focusHex, s, settings.accentDetails(), themeVariant()) : focusPreset(s).color;
+  const focusLabel = (s: ColorStyle) => focusHex ?? focusPreset(s).label;
 
   const quickPick = vscode.window.createQuickPick<Item>();
   quickPick.matchOnDescription = true;
@@ -164,18 +176,18 @@ export async function pickColor(options: PickOptions): Promise<PickResult | unde
   // --- Vista de estilos ---------------------------------------------------
   const showStyles = async (): Promise<Item> => {
     view = "styles";
-    const colors = COLOR_STYLES.map((s) => focusPreset(s).color);
+    const colors = COLOR_STYLES.map((s) => focusColor(s));
     await swatches.ensure(colors).catch(() => undefined);
     const items: Item[] = COLOR_STYLES.map((s) => ({
       label: styleLabel(s),
       description: s === style ? `$(check) ${vscode.l10n.t("current")}` : undefined,
       detail: styleDescription(s),
-      iconPath: swatches.uri(focusPreset(s).color),
+      iconPath: swatches.uri(focusColor(s)),
       action: "style",
       style: s,
     }));
     quickPick.title = `ColorVibe · ${vscode.l10n.t("Style")}`;
-    quickPick.placeholder = vscode.l10n.t("Choose a style (previewed with {0})", focusPreset(style).label);
+    quickPick.placeholder = vscode.l10n.t("Choose a style (previewed with {0})", focusLabel(style));
     quickPick.value = "";
     quickPick.buttons = [vscode.QuickInputButtons.Back];
     quickPick.items = items;
@@ -191,10 +203,11 @@ export async function pickColor(options: PickOptions): Promise<PickResult | unde
     switch (item.action) {
       case "preset":
         focusId = item.preset!.id;
+        focusHex = undefined;
         preview(item.preset!.color);
         break;
       case "style":
-        preview(focusPreset(item.style!).color);
+        preview(focusColor(item.style!));
         break;
       case "reset":
         preview(undefined);
