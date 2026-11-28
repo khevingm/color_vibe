@@ -9,7 +9,8 @@ import { currentBackground, readCustomizations, settings, themeVariant, writeCol
 export type PickResult =
   | { kind: "color"; color: BarColor; label: string; style: ColorStyle; presetId?: string; hex?: string }
   | { kind: "style"; style: ColorStyle }
-  | { kind: "reset" };
+  | { kind: "reset" }
+  | { kind: "theme" };
 
 export interface PickOptions {
   /** Texto ya traducido para "Choose a color for {target}". */
@@ -26,7 +27,7 @@ export interface PickOptions {
 }
 
 type Item = vscode.QuickPickItem & {
-  action?: "preset" | "custom" | "reset" | "styles" | "style";
+  action?: "preset" | "custom" | "reset" | "styles" | "style" | "theme";
   preset?: StyledPreset;
   style?: ColorStyle;
 };
@@ -163,6 +164,11 @@ export async function pickColor(options: PickOptions): Promise<PickResult | unde
         action: "custom",
       },
       {
+        label: `$(paintcan) ${vscode.l10n.t("Noir theme…")}`,
+        description: vscode.l10n.t("Editor theme designed for ColorVibe"),
+        action: "theme",
+      },
+      {
         label: `$(discard) ${vscode.l10n.t("Restore")}`,
         description: vscode.l10n.t("Remove ColorVibe colors"),
         action: "reset",
@@ -289,6 +295,9 @@ export async function pickColor(options: PickOptions): Promise<PickResult | unde
   }
   if (choice.action === "reset") {
     return { kind: "reset" };
+  }
+  if (choice.action === "theme") {
+    return { kind: "theme" };
   }
   if (choice.action === "style") {
     return { kind: "style", style: choice.style! };

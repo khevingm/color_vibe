@@ -40,7 +40,11 @@
     "multiple windows",
     "react",
     "angular",
-    "python"
+    "python",
+    "theme",
+    "dark theme",
+    "light theme",
+    "neon"
   ],
   "l10n": "./l10n",
   "activationEvents": [
@@ -52,6 +56,56 @@
   ],
   "main": "./dist/extension.js",
   "contributes": {
+    "themes": [
+      {
+        "id": "ColorVibe Noir",
+        "label": "ColorVibe Noir",
+        "uiTheme": "vs-dark",
+        "path": "./themes/noir-color-theme.json"
+      },
+      {
+        "id": "ColorVibe Noir Rose",
+        "label": "ColorVibe Noir Rose",
+        "uiTheme": "vs-dark",
+        "path": "./themes/noir-rose-color-theme.json"
+      },
+      {
+        "id": "ColorVibe Noir Classic",
+        "label": "ColorVibe Noir Classic",
+        "uiTheme": "vs-dark",
+        "path": "./themes/noir-classic-color-theme.json"
+      },
+      {
+        "id": "ColorVibe Noir Rose Classic",
+        "label": "ColorVibe Noir Rose Classic",
+        "uiTheme": "vs-dark",
+        "path": "./themes/noir-rose-classic-color-theme.json"
+      },
+      {
+        "id": "ColorVibe Noir Light",
+        "label": "ColorVibe Noir Light",
+        "uiTheme": "vs",
+        "path": "./themes/noir-light-color-theme.json"
+      },
+      {
+        "id": "ColorVibe Noir Light Rose",
+        "label": "ColorVibe Noir Light Rose",
+        "uiTheme": "vs",
+        "path": "./themes/noir-light-rose-color-theme.json"
+      },
+      {
+        "id": "ColorVibe Noir Paper",
+        "label": "ColorVibe Noir Paper",
+        "uiTheme": "vs",
+        "path": "./themes/noir-paper-color-theme.json"
+      },
+      {
+        "id": "ColorVibe Noir Paper Rose",
+        "label": "ColorVibe Noir Paper Rose",
+        "uiTheme": "vs",
+        "path": "./themes/noir-paper-rose-color-theme.json"
+      }
+    ],
     "commands": [
       {
         "command": "colorvibe.pick",
@@ -62,6 +116,11 @@
       {
         "command": "colorvibe.chooseStyle",
         "title": "%command.chooseStyle%",
+        "category": "ColorVibe"
+      },
+      {
+        "command": "colorvibe.chooseTheme",
+        "title": "%command.chooseTheme%",
         "category": "ColorVibe"
       },
       {
@@ -131,19 +190,34 @@
         "colorvibe.style": {
           "type": "string",
           "enum": [
+            "midnight",
             "vibrant",
             "aurora",
-            "soft",
-            "midnight"
+            "soft"
           ],
           "enumDescriptions": [
+            "%config.style.midnight%",
             "%config.style.vibrant%",
             "%config.style.aurora%",
-            "%config.style.soft%",
-            "%config.style.midnight%"
+            "%config.style.soft%"
           ],
-          "default": "vibrant",
+          "default": "midnight",
           "description": "%config.style%"
+        },
+        "colorvibe.neon": {
+          "type": "string",
+          "enum": [
+            "native",
+            "off",
+            "glow"
+          ],
+          "enumDescriptions": [
+            "%config.neon.native%",
+            "%config.neon.off%",
+            "%config.neon.glow%"
+          ],
+          "default": "native",
+          "description": "%config.neon%"
         },
         "colorvibe.accentDetails": {
           "type": "string",
@@ -414,6 +488,18 @@
             ]
           },
           {
+            "id": "theme",
+            "title": "%walkthrough.theme.title%",
+            "description": "%walkthrough.theme.description%",
+            "media": {
+              "image": "media/walkthrough/theme.svg",
+              "altText": "%walkthrough.theme.alt%"
+            },
+            "completionEvents": [
+              "onCommand:colorvibe.chooseTheme"
+            ]
+          },
+          {
             "id": "style",
             "title": "%walkthrough.style.title%",
             "description": "%walkthrough.style.description%",
@@ -471,6 +557,7 @@
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
+    "themes": "npm run compile-tests && node scripts/build-themes.js",
     "test": "vscode-test",
     "test:unit": "npm run compile-tests && mocha --ui tdd \"out/test/*.test.js\"",
     "vsix": "npx --yes @vscode/vsce@3 package",

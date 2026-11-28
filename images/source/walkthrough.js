@@ -8,6 +8,7 @@ const out = path.join(__dirname, "..", "..", "out");
 const { styleColor } = require(path.join(out, "presets.js"));
 const { readableForeground, withAlpha } = require(path.join(out, "colors.js"));
 const { dangerColors } = require(path.join(out, "choice.js"));
+const { noirPalette } = require(path.join(out, "noir.js"));
 
 const target = path.join(__dirname, "..", "..", "media", "walkthrough");
 fs.mkdirSync(target, { recursive: true });
@@ -22,13 +23,18 @@ function windowSvg(x, y, w, h, c, name, opts = {}) {
   const fgS = readableForeground(c.status);
   const tb = 26, sb = 20, ab = 34, side = Math.round(w * 0.2);
   const editorX = x + ab + side;
+  // `opts.palette`: colores de un tema (Noir) para el editor; si falta, una sintaxis genérica.
+  const pal = opts.palette;
+  const k = pal?.keyword ?? "#C792EA", f = pal?.func ?? "#82AAFF", o = pal?.operator ?? "#89DDFF";
+  const ind = pal ? withAlpha(pal.fg, 0.18) : "#ffffff30", txt = pal ? withAlpha(pal.fg, 0.55) : "#ffffff50";
+  const n = pal?.number ?? "#F78C6C", s = pal?.string ?? "#C3E88D", t = pal?.type ?? "#FFCB6B";
   const lines = [
-    [["#C792EA", 30], ["#82AAFF", 64], ["#89DDFF", 12]],
-    [["#ffffff30", 16], ["#F78C6C", 48], ["#C3E88D", 72]],
-    [["#ffffff30", 16], ["#82AAFF", 40], ["#ffffff50", 86]],
-    [["#ffffff30", 32], ["#C3E88D", 100]],
-    [["#ffffff30", 32], ["#FFCB6B", 40], ["#ffffff50", 58]],
-    [["#C792EA", 40], ["#82AAFF", 46]],
+    [[k, 30], [f, 64], [o, 12]],
+    [[ind, 16], [n, 48], [s, 72]],
+    [[ind, 16], [f, 40], [txt, 86]],
+    [[ind, 32], [s, 100]],
+    [[ind, 32], [t, 40], [txt, 58]],
+    [[k, 40], [f, 46]],
   ];
   let code = "";
   lines.forEach((line, i) => {
@@ -46,7 +52,7 @@ function windowSvg(x, y, w, h, c, name, opts = {}) {
   [70, 85, 55, 90, 60].forEach((p, i) => {
     const sy = y + tb + 14 + i * 14;
     if (sy > y + h - sb - 10) return;
-    side_ += `<rect x="${x + ab + 10 + (i % 3 ? 8 : 0)}" y="${sy}" width="${(side - 28) * p / 100}" height="5" rx="2.5" fill="#ffffff22"/>`;
+    side_ += `<rect x="${x + ab + 10 + (i % 3 ? 8 : 0)}" y="${sy}" width="${(side - 28) * p / 100}" height="5" rx="2.5" fill="${pal ? withAlpha(pal.fg, 0.22) : "#ffffff22"}"/>`;
   });
   let icons = "";
   for (let i = 0; i < 4; i++) {
@@ -60,8 +66,8 @@ function windowSvg(x, y, w, h, c, name, opts = {}) {
   <g>
     <defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></clipPath></defs>
     <g clip-path="url(#${id})">
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#111118"/>
-      <rect x="${x + ab}" y="${y + tb}" width="${side}" height="${h - tb - sb}" fill="#16161E"/>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${pal?.bg ?? "#111118"}"/>
+      <rect x="${x + ab}" y="${y + tb}" width="${side}" height="${h - tb - sb}" fill="${pal?.chrome ?? "#16161E"}"/>${pal ? `<rect x="${x + ab + side}" y="${y + tb}" width="1" height="${h - tb - sb}" fill="${pal.border}"/>` : ""}
       ${side_}${code}
       <rect x="${x}" y="${y}" width="${w}" height="${tb}" fill="${c.title}"/>
       <circle cx="${x + 14}" cy="${y + tb / 2}" r="4" fill="${fgT}" fill-opacity=".35"/>
@@ -120,6 +126,21 @@ const label = (x, y, text, size = 13, color = "#C9C9D6", anchor = "middle", weig
     body += label(x + 115, y + 12, name);
   });
   fs.writeFileSync(path.join(target, "styles.svg"), svg(520, 380, body));
+}
+
+// 2b. Tema Noir: oscuro con neón nativo y Paper (claro cálido), con barras Midnight.
+{
+  let body = "";
+  const shots = [
+    ["Noir", noirPalette("rose", "neon"), "#2D6DB5", "TypeScript", 20],
+    ["Noir Paper", noirPalette("sunset", "paper"), "#42B883", "Vue", 270],
+  ];
+  for (const [name, pal, hex, stack, x] of shots) {
+    body += label(x + 115, 40, name);
+    body += windowSvg(x, 56, 230, 170, bars(styleColor(hex, "midnight", "auto", pal.bg === "#121214" ? "dark" : "light")), stack, { title: "app.ts", palette: pal });
+  }
+  body += label(260, 268, "Native neon · Classic · Light · Paper", 13, "#C9C9D6", "middle", 500);
+  fs.writeFileSync(path.join(target, "theme.svg"), svg(520, 300, body));
 }
 
 // 3. Título de ventana: barra de tareas con tres ventanas.

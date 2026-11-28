@@ -7,6 +7,9 @@ import { PickResult, pickColor, styleLabel } from "./picker";
 import { BarColor, StyledPreset } from "./presets";
 import { ColorVibeStatusBar } from "./statusBar";
 import { Swatches } from "./swatches";
+import { GlowController } from "./glow";
+import { chooseTheme, syncNeonTheme } from "./themeChooser";
+import { findVariant } from "./noir";
 import { TEAM_FILE, watchTeamFile, writeTeamFile } from "./team";
 import {
   detectWorkspaceProject,
@@ -19,6 +22,7 @@ import {
 
 const DISMISSED_KEY = "colorvibe.autoDetectDismissed";
 const WELCOME_KEY = "colorvibe.welcomedVersion";
+const THEME_SUGGESTED_KEY = "colorvibe.noirSuggested";
 const WALKTHROUGH_ID = "colorvibe.gettingStarted";
 
 interface PaintCommand {
@@ -66,6 +70,7 @@ let context: vscode.ExtensionContext;
 let swatches: Swatches;
 let controller: ColorVibeController;
 let statusBar: ColorVibeStatusBar;
+let glow: GlowController;
 
 export async function activate(ctx: vscode.ExtensionContext) {
   context = ctx;
@@ -73,7 +78,8 @@ export async function activate(ctx: vscode.ExtensionContext) {
   const danger = new DangerMonitor();
   controller = new ColorVibeController(ctx.workspaceState, danger);
   statusBar = new ColorVibeStatusBar(() => controller.status(), "colorvibe.pick");
-  ctx.subscriptions.push(danger, controller, statusBar);
+  glow = new GlowController();
+  ctx.subscriptions.push(danger, controller, statusBar, glow);
 
   for (const command of PAINT_COMMANDS) {
     const run = () => paint(command);
@@ -86,6 +92,7 @@ export async function activate(ctx: vscode.ExtensionContext) {
   ctx.subscriptions.push(
     vscode.commands.registerCommand("colorvibe.applyDetected", applyDetected),
     vscode.commands.registerCommand("colorvibe.reset", resetAll),
+    vscode.commands.registerCommand("colorvibe.chooseTheme", () => chooseTheme(context.globalState, glow)),
     vscode.commands.registerCommand("colorvibe.configureWindowTitle", configureWindowTitle),
     vscode.commands.registerCommand("colorvibe.shareWithTeam", shareWithTeam),
     vscode.commands.registerCommand("colorvibe.openGettingStarted", openGettingStarted),
@@ -98,6 +105,9 @@ export async function activate(ctx: vscode.ExtensionContext) {
       await controller.refresh();
     }),
     vscode.workspace.onDidChangeConfiguration((e) => {
+      if (e.affectsConfiguration("colorvibe.neon")) {
+        void syncNeonTheme();
+      }
       if (e.affectsConfiguration("colorvibe.danger")) {
         danger.check();
       }
@@ -113,6 +123,10 @@ export async function activate(ctx: vscode.ExtensionContext) {
   await danger.start();
   await controller.refresh();
   void showWhatsNew();
+  if (hasColorVibeColors()) {
+    // Quien ya usaba ColorVibe se entera una vez de que hay temas.
+    void suggestNoirTheme();
+  }
   void autoDetectOnStartup();
 }
 
@@ -143,6 +157,10 @@ async function paint(command: PaintCommand): Promise<void> {
 }
 
 async function applyResult(areas: readonly Area[], result: PickResult): Promise<void> {
+  if (result.kind === "theme") {
+    await chooseTheme(context.globalState, glow);
+    return;
+  }
   if (result.kind === "reset") {
     await clear(areas, vscode.l10n.t("Colors restored"));
     return;
@@ -189,6 +207,7 @@ async function applyChoice(
     );
   }
   warnIfNativeTitleBar(areas);
+  void suggestNoirTheme();
 }
 
 async function clear(areas: readonly Area[], message: string): Promise<void> {
@@ -349,6 +368,29 @@ async function showWhatsNew(): Promise<void> {
   );
   if (choice === tour) {
     await openGettingStarted();
+  }
+}
+
+/**
+ * Cuenta una sola vez que ColorVibe incluye el tema Noir: después del primer
+ * color aplicado, o al actualizar si ya se usaba ColorVibe. Nunca si ya usa Noir.
+ */
+async function suggestNoirTheme(): Promise<void> {
+  if (context.globalState.get<boolean>(THEME_SUGGESTED_KEY)) {
+    return;
+  }
+  await context.globalState.update(THEME_SUGGESTED_KEY, true);
+  if (findVariant(vscode.workspace.getConfiguration("workbench").get<string>("colorTheme"))) {
+    return;
+  }
+  const tryIt = vscode.l10n.t("Try it");
+  const choice = await vscode.window.showInformationMessage(
+    vscode.l10n.t("ColorVibe includes Noir, an editor theme made to pair with your project colors."),
+    tryIt,
+    vscode.l10n.t("No, thanks")
+  );
+  if (choice === tryIt) {
+    await chooseTheme(context.globalState, glow);
   }
 }
 

@@ -75,5 +75,13 @@
   "walkthrough.danger.description": "Actívalo y, en ramas como production o release/*, la barra de estado y el borde de la ventana se ponen en rojo, para que nunca hagas un commit en el sitio equivocado por accidente.\n[Activar modo peligro](command:workbench.action.openSettings?%5B%22colorvibe.danger%22%5D)",
   "walkthrough.danger.alt": "La misma ventana en una rama de desarrollo y en la rama production, con la barra de estado en rojo.",
   "walkthrough.team.title": "Compártelo con tu equipo",
-  "walkthrough.team.description": "Sube un archivo .colorvibe.json para que todo el equipo vea el mismo color, o colorea tus propias carpetas con reglas.\n[Crear .colorvibe.json](command:colorvibe.shareWithTeam)\n[Editar reglas por carpeta](command:workbench.action.openSettings?%5B%22colorvibe.rules%22%5D)"
+  "walkthrough.team.description": "Sube un archivo .colorvibe.json para que todo el equipo vea el mismo color, o colorea tus propias carpetas con reglas.\n[Crear .colorvibe.json](command:colorvibe.shareWithTeam)\n[Editar reglas por carpeta](command:workbench.action.openSettings?%5B%22colorvibe.rules%22%5D)",
+  "command.chooseTheme": "Elegir tema Noir",
+  "config.neon": "Nivel de neón de los temas oscuros ColorVibe Noir. Al cambiarlo se cambia sola la variante de Noir.",
+  "config.neon.native": "Neón nativo (recomendado): colores de núcleo claro y acentos neón, solo con el tema.",
+  "config.neon.off": "Sin neón: la variante Classic, con colores más serenos.",
+  "config.neon.glow": "Neón nativo más un brillo suave en keywords y operadores. Experimental: usa una función no oficial de VS Code.",
+  "walkthrough.theme.title": "Prueba el tema Noir",
+  "walkthrough.theme.description": "ColorVibe incluye Noir, un tema del editor hecho para combinar con los colores de tus proyectos: negro neutro, naranja atardecer o rosa, y neón nativo. También tiene versiones claras, entre ellas una cálida tipo papel que descansa la vista.\n[Elegir tema Noir](command:colorvibe.chooseTheme)",
+  "walkthrough.theme.alt": "El tema ColorVibe Noir en oscuro con neón nativo y en Paper, su versión clara y cálida"
 }

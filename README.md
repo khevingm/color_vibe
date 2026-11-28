@@ -21,8 +21,22 @@ Juggling a frontend, an API and a side project in three VS Code windows? **Color
 - **Find it in the taskbar.** Optionally add a colored square and the project type to the window title, which shows up in the taskbar and in <kbd>Alt</kbd>+<kbd>Tab</kbd>.
 - **Danger mode.** Optional: on branches like `production` or `release/*`, or over SSH, the status bar and the window border turn red.
 - **Team colors and folder rules.** Commit a `.colorvibe.json` file so everyone sees the same color, or color your own folders with rules.
+- **ColorVibe Noir theme.** An editor theme made to pair with ColorVibe: neutral black background, sunset orange or rose as the main color, and native neon (bright core colors and neon accents). Turn the neon off, or add an experimental glow to keywords and operators, with `colorvibe.neon`. Includes two light variants: *Noir Light* (neutral) and *Noir Paper* (warm, easy on the eyes).
 - **Always readable.** Text color is calculated automatically, and every built-in color meets WCAG AA contrast (4.5:1) on every bar, in every style, in light and dark themes.
 - **Respects your setup.** ColorVibe only touches the keys it owns in `workbench.colorCustomizations`, and restores your own colors when danger mode ends.
+
+## ColorVibe Noir theme
+
+<p align="center">
+  <img src="images/noir.png" alt="ColorVibe Noir: Noir Rose with native neon in a TypeScript project, and Noir Paper in a Vue project" width="100%">
+</p>
+
+ColorVibe includes **Noir**, an editor theme made to pair with your project colors. Run **ColorVibe: Choose Noir Theme** or pick *Noir theme…* in the color picker to preview every variant live.
+
+- **Sunset orange or rose** as the main color, with cool tones for the rest of the syntax.
+- **Native neon** by default: bright core colors and neon accents on the cursor, selection and suggestions, using only the theme. Set `colorvibe.neon` to `off` for the calmer *Classic* variant, or to `glow` for an experimental glow on keywords and operators.
+- **Light and Paper** versions on tinted backgrounds: a neutral pearl, and a warm paper tone that is easy on the eyes.
+- **Readable by design:** every syntax color has at least 6:1 contrast.
 
 ## Getting started
 
@@ -34,6 +48,7 @@ Juggling a frontend, an API and a side project in three VS Code windows? **Color
 |---|---|
 | `ColorVibe: Choose Project Color` | Opens the picker for the areas set in `colorvibe.areas` |
 | `ColorVibe: Choose Style` | Compare Vibrant, Aurora, Soft and Midnight with a live preview |
+| `ColorVibe: Choose Noir Theme` | Pick the main color and neon level of the Noir theme, with a live preview |
 | `ColorVibe: Detect Project and Apply Color` | Detects the stack and applies its color immediately |
 | `ColorVibe: Paint All Bars` / `Title Bar` / `Activity Bar` / `Status Bar` | Paints a specific area |
 | `ColorVibe: Configure Window Title` | Adds the project color to the window title |
@@ -76,7 +91,8 @@ Priority: your own choice in the picker, then `.colorvibe.json`, then folder rul
 | Setting | Default | Description |
 |---|---|---|
 | `colorvibe.autoDetect` | `"ask"` | `ask`, `apply` automatically, or `off` |
-| `colorvibe.style` | `"vibrant"` | `vibrant`, `aurora`, `soft` or `midnight` |
+| `colorvibe.neon` | `"native"` | `native`, `off` or `glow` (Noir theme) |
+| `colorvibe.style` | `"midnight"` | `midnight`, `vibrant`, `aurora` or `soft` |
 | `colorvibe.accentDetails` | `"auto"` | `auto` (on for every style except Vibrant), `always` or `never` |
 | `colorvibe.areas` | all | Any of `titleBar`, `activityBar`, `statusBar` |
 | `colorvibe.windowTitle` | `"off"` | `off`, `emoji` or `emojiAndName` |

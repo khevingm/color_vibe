@@ -28,7 +28,10 @@ export interface StyledPreset extends Preset {
 
 export type ColorStyle = "vibrant" | "soft" | "midnight" | "aurora";
 
-export const COLOR_STYLES: readonly ColorStyle[] = ["vibrant", "aurora", "soft", "midnight"];
+export const COLOR_STYLES: readonly ColorStyle[] = ["midnight", "vibrant", "aurora", "soft"];
+
+/** Estilo por defecto: Midnight es el que mejor contrasta con el editor. */
+export const DEFAULT_STYLE: ColorStyle = "midnight";
 
 /** Variante de tema: los estilos oscuros se aclaran en temas claros. */
 export type ThemeVariant = "dark" | "light";

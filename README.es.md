@@ -21,8 +21,22 @@
 - **Encuéntrala en la barra de tareas.** Opcionalmente añade un cuadrado de color y el tipo de proyecto al título de la ventana, que se ve en la barra de tareas y en <kbd>Alt</kbd>+<kbd>Tab</kbd>.
 - **Modo peligro.** Opcional: en ramas como `production` o `release/*`, o por SSH, la barra de estado y el borde de la ventana se ponen en rojo.
 - **Colores de equipo y reglas por carpeta.** Sube un archivo `.colorvibe.json` para que todos vean el mismo color, o colorea tus propias carpetas con reglas.
+- **Tema ColorVibe Noir.** Un tema del editor hecho para combinar con ColorVibe: fondo negro neutro, naranja atardecer o rosa como color protagonista, y neón nativo (colores de núcleo claro y acentos neón). Con `colorvibe.neon` puedes apagar el neón o añadir un brillo experimental a keywords y operadores. Incluye dos variantes claras: *Noir Light* (neutra) y *Noir Paper* (cálida, descansa la vista).
 - **Siempre legible.** El color del texto se calcula automáticamente, y todos los colores incluidos cumplen el contraste WCAG AA (4.5:1) en cada barra, en todos los estilos y en temas claros y oscuros.
 - **Respeta tu configuración.** ColorVibe solo modifica sus propias claves en `workbench.colorCustomizations`, y restaura tus colores cuando termina el modo peligro.
+
+## Tema ColorVibe Noir
+
+<p align="center">
+  <img src="images/noir.png" alt="ColorVibe Noir: Noir Rose con neón nativo en un proyecto TypeScript, y Noir Paper en un proyecto Vue" width="100%">
+</p>
+
+ColorVibe incluye **Noir**, un tema del editor hecho para combinar con los colores de tus proyectos. Ejecuta **ColorVibe: Elegir tema Noir** o elige *Tema Noir…* en el selector de colores para ver cada variante en vivo.
+
+- **Naranja atardecer o rosa** como color protagonista, con tonos fríos para el resto de la sintaxis.
+- **Neón nativo** por defecto: colores de núcleo claro y acentos neón en el cursor, la selección y el autocompletado, solo con el tema. Con `colorvibe.neon` en `off` tienes la variante *Classic*, más serena, y en `glow` un brillo experimental en keywords y operadores.
+- **Versiones Light y Paper** sobre fondos con tono: un perla neutro y un tono papel cálido que descansa la vista.
+- **Legible por diseño:** todos los colores de sintaxis tienen al menos 6:1 de contraste.
 
 ## Primeros pasos
 
@@ -34,6 +48,7 @@
 |---|---|
 | `ColorVibe: Elegir color del proyecto` | Abre el selector para las zonas definidas en `colorvibe.areas` |
 | `ColorVibe: Elegir estilo` | Compara Vibrant, Aurora, Soft y Midnight con vista previa en vivo |
+| `ColorVibe: Elegir tema Noir` | Elige el color protagonista y el nivel de neón del tema Noir, con vista previa en vivo |
 | `ColorVibe: Detectar proyecto y aplicar color` | Detecta la tecnología y aplica su color directamente |
 | `ColorVibe: Pintar todas las barras` / `superior` / `lateral` / `inferior` | Pinta una zona concreta |
 | `ColorVibe: Configurar título de la ventana` | Añade el color del proyecto al título de la ventana |
@@ -76,7 +91,8 @@ Prioridad: tu elección en el selector, luego `.colorvibe.json` y luego las regl
 | Ajuste | Por defecto | Descripción |
 |---|---|---|
 | `colorvibe.autoDetect` | `"ask"` | `ask` (preguntar), `apply` (aplicar solo) u `off` |
-| `colorvibe.style` | `"vibrant"` | `vibrant`, `aurora`, `soft` o `midnight` |
+| `colorvibe.neon` | `"native"` | `native`, `off` o `glow` (tema Noir) |
+| `colorvibe.style` | `"midnight"` | `midnight`, `vibrant`, `aurora` o `soft` |
 | `colorvibe.accentDetails` | `"auto"` | `auto` (activados en todos los estilos menos Vibrant), `always` o `never` |
 | `colorvibe.areas` | todas | Cualquiera de `titleBar`, `activityBar`, `statusBar` |
 | `colorvibe.windowTitle` | `"off"` | `off`, `emoji` o `emojiAndName` |

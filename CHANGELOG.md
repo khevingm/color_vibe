@@ -2,6 +2,17 @@
 
 All notable changes to ColorVibe are documented in this file.
 
+## [Unreleased]
+
+### Added
+- **ColorVibe Noir theme**, made to pair with ColorVibe: neutral black background, sunset orange or rose as the main color, cool tones for the rest of the syntax, and two light variants on tinted backgrounds: *Noir Light* (neutral pearl) and *Noir Paper* (warm porcelain, easy on the eyes). Every syntax color meets at least 6:1 contrast.
+- **Native neon** (default): bright core colors, dimmed neutral text and neon accents on the cursor, selection, current line and suggestion widget. `colorvibe.neon` switches it off (Classic variants) or adds an experimental glow to keywords and operators.
+- New command *ColorVibe: Choose Noir Theme*, also in the color picker, with a live preview.
+- The Noir theme has its own step in the Getting Started walkthrough, and ColorVibe mentions it once after you apply your first color.
+
+### Changed
+- **Midnight is now the default style**: it contrasts best with the editor. It is listed first in the style picker. If you never chose a style, your colors switch to Midnight; pick *Vibrant* in *ColorVibe: Choose Style* to go back.
+
 ## [2.0.1]
 
 ### Fixed

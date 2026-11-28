@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- Fuente de images/noir.png. Se renderiza a 1280x640 con escala 2x (ver README de images/source).
+     Colores tomados de src/noir.ts (noirPalette) y de styleColor(..., "midnight"). -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(800px 480px at 78% 30%, rgba(255, 107, 157, 0.16), transparent 60%),
+      radial-gradient(700px 460px at 95% 100%, rgba(255, 150, 96, 0.12), transparent 60%),
+      #0C0C12;
+    color: #F5F5F7;
+    position: relative;
+  }
+  .copy { position: absolute; left: 72px; top: 150px; width: 400px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; letter-spacing: 0.02em; color: #C9C9D6;
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 6px 14px;
+    background: rgba(255,255,255,0.04);
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg,#FF6B9D,#FF9660,#FFD58A); }
+  h1 { margin-top: 24px; font-size: 92px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+  h1 span { background: linear-gradient(100deg,#FF6B9D 0%,#FF9660 60%,#FFD58A 100%); -webkit-background-clip: text; color: transparent; }
+  .tag { margin-top: 20px; font-size: 27px; font-weight: 500; letter-spacing: -0.01em; color: #E8E8EF; line-height: 1.25; }
+  .list { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; color: #B9B9C8; }
+  .list div { display: flex; align-items: center; gap: 12px; }
+  .list b { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+
+  /* Ventanas */
+  .win {
+    position: absolute; border-radius: 12px; overflow: hidden;
+    display: grid; grid-template-rows: 30px 1fr 22px;
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .title { display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+  .title i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .35; }
+  .title span { flex: 1; text-align: center; margin-right: 40px; font-size: 12px; opacity: .9; }
+  .main { display: grid; grid-template-columns: 40px 150px 1fr; min-height: 0; }
+  .act { display: flex; flex-direction: column; align-items: center; padding-top: 10px; gap: 16px; }
+  .act u { width: 16px; height: 16px; border: 1.8px solid currentColor; border-radius: 4px; opacity: .5; }
+  .act u:first-child { opacity: 1; }
+  .side { padding: 10px 0; font-size: 12px; }
+  .side p { padding: 3px 12px; white-space: nowrap; opacity: .8; }
+  .side p.on { opacity: 1; }
+  .side p.in { padding-left: 24px; }
+  .editor { display: grid; grid-template-rows: 30px 1fr; min-width: 0; position: relative; }
+  .tabs { display: flex; }
+  .tab { padding: 0 14px; display: flex; align-items: center; font-size: 12px; opacity: .65; white-space: nowrap; }
+  .tab.on { opacity: 1; }
+  pre {
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace; font-size: 13px; line-height: 20px;
+    padding: 10px 0; font-variant-ligatures: contextual; font-feature-settings: "calt" 1;
+  }
+  .ln { display: block; padding-left: 46px; position: relative; white-space: pre; }
+  .ln::before { content: attr(data-n); position: absolute; left: 0; width: 32px; text-align: right; }
+  .status { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 11px; white-space: nowrap; }
+
+  /* Noir Rose (neón nativo) — proyecto TypeScript, barras Midnight */
+  .dark { left: 510px; top: 48px; width: 730px; height: 400px; background: #121214; color: #C9C9CF; }
+  .dark .title { background: #182636; color: #F5F5F7; border-bottom: 1px solid #4D83C0; }
+  .dark .act { background: #182636; color: #F5F5F7; border-right: 1px solid #4D83C07A; }
+  .dark .side { background: #121214; border-right: 1px solid #1C1C20; color: #C4C4CA; }
+  .dark .side p.on { background: #1A1A1E; }
+  .dark .side p.on em { color: #FF6B9D; font-style: normal; }
+  .dark .tabs { background: #121214; border-bottom: 1px solid #1C1C20; }
+  .dark .tab { color: #E6E6E9; }
+  .dark .tab.on { box-shadow: inset 0 2px 0 #FF6B9D; }
+  .dark .status { background: #182636; color: #F5F5F7; border-top: 1px solid #4D83C0; }
+  .dark .ln::before { color: #4A4A52; }
+  .dark .ln.cur { background: #16161A; }
+  .dark .ln.cur::before { color: #FF6B9D; }
+  .dark .k { color: #FF94BA; font-style: italic; } .dark .o { color: #FFB088; } .dark .n { color: #FFD58A; }
+  .dark .f { color: #8FD3FF; } .dark .s { color: #C6EC9E; } .dark .t { color: #95EBDF; } .dark .v { color: #D7BDFF; }
+  .dark .p { color: #8A8A93; } .dark .c { color: #82828C; font-style: italic; }
+  .dark .caret { display: inline-block; width: 2px; height: 16px; vertical-align: -3px; background: #FF6B9D; }
+  .suggest {
+    position: absolute; left: 252px; top: 283px; width: 220px; padding: 4px 0;
+    background: #17171A; border: 1px solid #FF6B9D99; border-radius: 6px;
+    box-shadow: 0 0 0 1px #FF6B9D40, 0 8px 28px #FF6B9D61;
+    font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; color: #C9C9CF;
+  }
+  .suggest div { padding: 3px 10px; display: flex; gap: 8px; }
+  .suggest div.on { background: #FF6B9D38; }
+  .suggest b { font-weight: 400; color: #FF6B9D; }
+  .suggest em { font-style: normal; color: #8A8A93; margin-left: auto; }
+
+  /* Noir Paper (porcelana) — proyecto Vue, barras Midnight claras */
+  .paper { left: 770px; top: 440px; width: 470px; height: 194px; background: #F3F1EE; color: #26262B; }
+  .paper .title { background: #D9EEE5; color: #1A1A1A; border-bottom: 1px solid #42B883; }
+  .paper .main { grid-template-columns: 34px 0 1fr; }
+  .paper .act { background: #D9EEE5; color: #1A1A1A; border-right: 1px solid #42B8837A; }
+  .paper .tabs { background: #F3F1EE; border-bottom: 1px solid #E2E0DD; }
+  .paper .tab { color: #26262B; }
+  .paper .tab.on { box-shadow: inset 0 2px 0 #913A09; }
+  .paper .status { background: #D9EEE5; color: #1A1A1A; border-top: 1px solid #42B883; }
+  .paper .ln::before { color: #A6A6AC; }
+  .paper .ln.cur { background: #913A090F; }
+  .paper .ln.cur::before { color: #913A09; }
+  .paper .k { color: #913A09; font-style: italic; } .paper .o { color: #A0204D; } .paper .n { color: #754D00; }
+  .paper .f { color: #1A549A; } .paper .s { color: #316011; } .paper .t { color: #08605A; } .paper .v { color: #643BB4; }
+  .paper .p { color: #5E5E66; } .paper .c { color: #686872; font-style: italic; }
+  .paper .sel { background: #913A0933; border-radius: 3px; }
+
+  .label {
+    position: absolute; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9A9AAB;
+  }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="pill"><i></i>Included with ColorVibe</div>
+    <h1><span>Noir</span></h1>
+    <div class="tag">An editor theme made for your project colors.</div>
+    <div class="list">
+      <div><b style="background:#FF6B9D"></b>Native neon, no hacks</div>
+      <div><b style="background:#FF9660"></b>Sunset orange or rose</div>
+      <div><b style="background:#F3F1EE"></b>Light and warm Paper versions</div>
+      <div><b style="background:#95EBDF"></b>Every syntax color ≥ 6:1 contrast</div>
+    </div>
+  </div>
+
+  <div class="label" style="left:512px; top:22px">Noir Rose · TypeScript · Midnight</div>
+  <div class="win dark">
+    <div class="title"><i></i><i></i><i></i><span>■ TypeScript — colors.ts — api</span></div>
+    <div class="main">
+      <div class="act"><u></u><u></u><u></u><u></u></div>
+      <div class="side">
+        <p>▾ api</p>
+        <p class="in">▾ src</p>
+        <p class="in">&nbsp;&nbsp;&nbsp;routes.ts</p>
+        <p class="in on"><em>TS</em> colors.ts</p>
+        <p class="in">&nbsp;&nbsp;&nbsp;server.ts</p>
+        <p class="in">&nbsp;&nbsp;&nbsp;types.ts</p>
+        <p>&nbsp;&nbsp;package.json</p>
+      </div>
+      <div class="editor">
+        <div class="tabs"><div class="tab on">colors.ts</div><div class="tab">server.ts</div></div>
+        <pre><span class="ln" data-n="1"><span class="k">import</span><span class="p"> { </span><span class="v">readFile</span><span class="p"> } </span><span class="k">from</span> <span class="s">"node:fs/promises"</span><span class="p">;</span></span><span class="ln" data-n="2"> </span><span class="ln" data-n="3"><span class="c">// WCAG 2.1 contrast between two colors</span></span><span class="ln" data-n="4"><span class="k">export const</span> <span class="f">contrast</span> <span class="o">=</span><span class="p"> (</span><span class="v">a</span><span class="o">:</span> <span class="t">Hex</span><span class="p">, </span><span class="v">b</span><span class="o">:</span> <span class="t">Hex</span><span class="p">)</span><span class="o">:</span> <span class="t">number</span> <span class="o">=&gt;</span><span class="p"> {</span></span><span class="ln" data-n="5">  <span class="k">const</span><span class="p"> [</span><span class="v">hi</span><span class="p">, </span><span class="v">lo</span><span class="p">] </span><span class="o">=</span><span class="p"> [</span><span class="f">luminance</span><span class="p">(</span><span class="v">a</span><span class="p">), </span><span class="f">luminance</span><span class="p">(</span><span class="v">b</span><span class="p">)].</span><span class="f">sort</span><span class="p">();</span></span><span class="ln" data-n="6">  <span class="k">return</span><span class="p"> (</span><span class="v">hi</span> <span class="o">+</span> <span class="n">0.05</span><span class="p">) </span><span class="o">/</span><span class="p"> (</span><span class="v">lo</span> <span class="o">+</span> <span class="n">0.05</span><span class="p">);</span></span><span class="ln" data-n="7"><span class="p">};</span></span><span class="ln" data-n="8"> </span><span class="ln" data-n="9"><span class="k">export async function</span> <span class="f">loadPreset</span><span class="p">(</span><span class="v">id</span><span class="o">:</span> <span class="t">string</span><span class="p">) {</span></span><span class="ln" data-n="10">  <span class="k">const</span> <span class="v">preset</span> <span class="o">=</span> <span class="t">JSON</span><span class="p">.</span><span class="f">parse</span><span class="p">(</span><span class="k">await</span> <span class="f">readFile</span><span class="p">(</span><span class="v">id</span><span class="p">));</span></span><span class="ln" data-n="11">  <span class="k">if</span><span class="p"> (</span><span class="v">preset</span><span class="p">.</span><span class="v">hex</span> <span class="o">!==</span> <span class="k">undefined</span> <span class="o">&amp;&amp;</span> <span class="v">score</span> <span class="o">&gt;=</span> <span class="n">4.5</span><span class="p">) {</span></span><span class="ln cur" data-n="12">    <span class="k">return</span><span class="p"> { ...</span><span class="v">preset</span><span class="p">, </span><span class="v">label</span><span class="o">:</span> <span class="v">preset</span><span class="p">.</span><span class="v">la</span><span class="caret"></span></span><span class="ln" data-n="13">  <span class="p">}</span></span></pre>
+        <div class="suggest">
+          <div class="on"><span><b>la</b>bel</span><em>string</em></div>
+          <div><span><b>la</b>nguage</span><em>string</em></div>
+          <div><span><b>la</b>stIndexOf</span><em>method</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="status"><span>⎇ main</span><span></span></div>
+  </div>
+
+  <div class="win paper">
+    <div class="title"><i></i><i></i><i></i><span>■ Vue — useTheme.ts — docs</span></div>
+    <div class="main">
+      <div class="act"><u></u><u></u><u></u></div>
+      <div></div>
+      <div class="editor">
+        <div class="tabs"><div class="tab on">useTheme.ts</div><div class="tab">App.vue</div></div>
+        <pre><span class="ln" data-n="1"><span class="k">import</span><span class="p"> { </span><span class="v">ref</span><span class="p">, </span><span class="v">computed</span><span class="p"> } </span><span class="k">from</span> <span class="s">"vue"</span><span class="p">;</span></span><span class="ln cur" data-n="2"><span class="k">export function</span> <span class="f">useTheme</span><span class="p">(</span><span class="v">dark</span> <span class="o">=</span> <span class="k">false</span><span class="p">) {</span></span><span class="ln" data-n="3">  <span class="k">const</span> <span class="v">mode</span> <span class="o">=</span> <span class="f">ref</span><span class="p">(</span><span class="v">dark</span> <span class="o">?</span> <span class="s">"noir"</span> <span class="o">:</span> <span class="s">"paper"</span><span class="p">);</span></span><span class="ln" data-n="4">  <span class="k">return</span> <span class="f">computed</span><span class="p">(() </span><span class="o">=&gt;</span> <span class="sel"><span class="v">mode</span><span class="p">.</span><span class="v">value</span></span> <span class="o">??</span> <span class="n">0</span><span class="p">);</span></span><span class="ln" data-n="5"><span class="p">}</span></span></pre>
+      </div>
+    </div>
+    <div class="status"><span>⎇ main</span><span>◐ Vue</span></div>
+  </div>
+  <div class="label" style="left:512px; top:600px">Noir Paper · Vue · Midnight →</div>
+</body>
+</html>

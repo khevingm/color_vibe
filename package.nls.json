@@ -75,5 +75,13 @@
   "walkthrough.danger.description": "Turn it on and, on branches like production or release/*, the status bar and the window border turn red, so you never commit to the wrong place by accident.\n[Turn On Danger Mode](command:workbench.action.openSettings?%5B%22colorvibe.danger%22%5D)",
   "walkthrough.danger.alt": "The same window on a feature branch and on the production branch, with a red status bar.",
   "walkthrough.team.title": "Share with your team",
-  "walkthrough.team.description": "Commit a .colorvibe.json file so everyone gets the same project color, or color your own folders with rules.\n[Create .colorvibe.json](command:colorvibe.shareWithTeam)\n[Edit Folder Rules](command:workbench.action.openSettings?%5B%22colorvibe.rules%22%5D)"
+  "walkthrough.team.description": "Commit a .colorvibe.json file so everyone gets the same project color, or color your own folders with rules.\n[Create .colorvibe.json](command:colorvibe.shareWithTeam)\n[Edit Folder Rules](command:workbench.action.openSettings?%5B%22colorvibe.rules%22%5D)",
+  "command.chooseTheme": "Choose Noir Theme",
+  "config.neon": "Neon level for the ColorVibe Noir dark themes. Changing it switches between the Noir variants automatically.",
+  "config.neon.native": "Native neon (recommended): bright core colors and neon accents, using only the theme.",
+  "config.neon.off": "No neon: the Classic variant, calmer colors.",
+  "config.neon.glow": "Native neon plus a soft glow on keywords and operators. Experimental: uses an unofficial VS Code feature.",
+  "walkthrough.theme.title": "Try the Noir theme",
+  "walkthrough.theme.description": "ColorVibe includes Noir, an editor theme made to pair with your project colors: neutral black, sunset orange or rose, and native neon. There are light versions too, including a warm paper one that is easy on the eyes.\n[Choose Noir Theme](command:colorvibe.chooseTheme)",
+  "walkthrough.theme.alt": "The ColorVibe Noir theme in dark with native neon and in Paper, its warm light version"
 }

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300"><rect width="520" height="300" rx="14" fill="#0C0C12"/><text x="135" y="40" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#C9C9D6" text-anchor="middle">Noir</text>
+  <g>
+    <defs><clipPath id="clip2056"><rect x="20" y="56" width="230" height="170" rx="10"/></clipPath></defs>
+    <g clip-path="url(#clip2056)">
+      <rect x="20" y="56" width="230" height="170" fill="#121214"/>
+      <rect x="54" y="82" width="46" height="124" fill="#121214"/><rect x="100" y="82" width="1" height="124" fill="#1C1C20"/>
+      <rect x="64" y="96" width="12.6" height="5" rx="2.5" fill="#C9C9CF38"/><rect x="72" y="110" width="15.3" height="5" rx="2.5" fill="#C9C9CF38"/><rect x="72" y="124" width="9.9" height="5" rx="2.5" fill="#C9C9CF38"/><rect x="64" y="138" width="16.2" height="5" rx="2.5" fill="#C9C9CF38"/><rect x="72" y="152" width="10.8" height="5" rx="2.5" fill="#C9C9CF38"/><rect x="114" y="100" width="30" height="6" rx="3" fill="#FF94BA"/><rect x="150" y="100" width="64" height="6" rx="3" fill="#8FD3FF"/><rect x="220" y="100" width="12" height="6" rx="3" fill="#FFB088"/><rect x="114" y="116" width="16" height="6" rx="3" fill="#C9C9CF2E"/><rect x="136" y="116" width="48" height="6" rx="3" fill="#FFD58A"/><rect x="190" y="116" width="48" height="6" rx="3" fill="#C6EC9E"/><rect x="114" y="132" width="16" height="6" rx="3" fill="#C9C9CF2E"/><rect x="136" y="132" width="40" height="6" rx="3" fill="#8FD3FF"/><rect x="182" y="132" width="56" height="6" rx="3" fill="#C9C9CF8C"/><rect x="114" y="148" width="32" height="6" rx="3" fill="#C9C9CF2E"/><rect x="152" y="148" width="86" height="6" rx="3" fill="#C6EC9E"/><rect x="114" y="164" width="32" height="6" rx="3" fill="#C9C9CF2E"/><rect x="152" y="164" width="40" height="6" rx="3" fill="#95EBDF"/><rect x="198" y="164" width="40" height="6" rx="3" fill="#C9C9CF8C"/><rect x="114" y="180" width="40" height="6" rx="3" fill="#FF94BA"/><rect x="160" y="180" width="46" height="6" rx="3" fill="#8FD3FF"/>
+      <rect x="20" y="56" width="230" height="26" fill="#182636"/>
+      <circle cx="34" cy="69" r="4" fill="#F5F5F7" fill-opacity=".35"/>
+      <circle cx="46" cy="69" r="4" fill="#F5F5F7" fill-opacity=".35"/>
+      <circle cx="58" cy="69" r="4" fill="#F5F5F7" fill-opacity=".35"/>
+      <text x="135" y="73" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="11" fill="#F5F5F7" text-anchor="middle">app.ts</text>
+      <rect x="20" y="82" width="34" height="124" fill="#182636"/>
+      <rect x="30" y="94" width="14" height="14" rx="3.5" fill="none" stroke="#F5F5F7" stroke-opacity="1" stroke-width="1.8"/><rect x="30" y="120" width="14" height="14" rx="3.5" fill="none" stroke="#F5F5F7" stroke-opacity="0.5" stroke-width="1.8"/><rect x="30" y="146" width="14" height="14" rx="3.5" fill="none" stroke="#F5F5F7" stroke-opacity="0.5" stroke-width="1.8"/><rect x="30" y="172" width="14" height="14" rx="3.5" fill="none" stroke="#F5F5F7" stroke-opacity="0.5" stroke-width="1.8"/>
+      <rect x="20" y="206" width="230" height="20" fill="#182636"/>
+      <text x="30" y="220" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="10" fill="#F5F5F7">⎇ main</text>
+      <text x="240" y="220" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="10" fill="#F5F5F7" text-anchor="end">◐ TypeScript</text>
+      <rect x="20" y="81" width="230" height="1" fill="#4D83C0"/>
+      <rect x="53" y="82" width="1" height="124" fill="#4D83C08C"/>
+      <rect x="20" y="206" width="230" height="1" fill="#4D83C0"/>
+    </g>
+    <rect x="20.5" y="56.5" width="229" height="169" rx="9.5" fill="none" stroke="#4D83C0"/>
+  </g><text x="385" y="40" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#C9C9D6" text-anchor="middle">Noir Paper</text>
+  <g>
+    <defs><clipPath id="clip27056"><rect x="270" y="56" width="230" height="170" rx="10"/></clipPath></defs>
+    <g clip-path="url(#clip27056)">
+      <rect x="270" y="56" width="230" height="170" fill="#F3F1EE"/>
+      <rect x="304" y="82" width="46" height="124" fill="#F3F1EE"/><rect x="350" y="82" width="1" height="124" fill="#E2E0DD"/>
+      <rect x="314" y="96" width="12.6" height="5" rx="2.5" fill="#26262B38"/><rect x="322" y="110" width="15.3" height="5" rx="2.5" fill="#26262B38"/><rect x="322" y="124" width="9.9" height="5" rx="2.5" fill="#26262B38"/><rect x="314" y="138" width="16.2" height="5" rx="2.5" fill="#26262B38"/><rect x="322" y="152" width="10.8" height="5" rx="2.5" fill="#26262B38"/><rect x="364" y="100" width="30" height="6" rx="3" fill="#913A09"/><rect x="400" y="100" width="64" height="6" rx="3" fill="#1A549A"/><rect x="470" y="100" width="12" height="6" rx="3" fill="#A0204D"/><rect x="364" y="116" width="16" height="6" rx="3" fill="#26262B2E"/><rect x="386" y="116" width="48" height="6" rx="3" fill="#754D00"/><rect x="440" y="116" width="48" height="6" rx="3" fill="#316011"/><rect x="364" y="132" width="16" height="6" rx="3" fill="#26262B2E"/><rect x="386" y="132" width="40" height="6" rx="3" fill="#1A549A"/><rect x="432" y="132" width="56" height="6" rx="3" fill="#26262B8C"/><rect x="364" y="148" width="32" height="6" rx="3" fill="#26262B2E"/><rect x="402" y="148" width="86" height="6" rx="3" fill="#316011"/><rect x="364" y="164" width="32" height="6" rx="3" fill="#26262B2E"/><rect x="402" y="164" width="40" height="6" rx="3" fill="#08605A"/><rect x="448" y="164" width="40" height="6" rx="3" fill="#26262B8C"/><rect x="364" y="180" width="40" height="6" rx="3" fill="#913A09"/><rect x="410" y="180" width="46" height="6" rx="3" fill="#1A549A"/>
+      <rect x="270" y="56" width="230" height="26" fill="#D9EEE5"/>
+      <circle cx="284" cy="69" r="4" fill="#1A1A1A" fill-opacity=".35"/>
+      <circle cx="296" cy="69" r="4" fill="#1A1A1A" fill-opacity=".35"/>
+      <circle cx="308" cy="69" r="4" fill="#1A1A1A" fill-opacity=".35"/>
+      <text x="385" y="73" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="11" fill="#1A1A1A" text-anchor="middle">app.ts</text>
+      <rect x="270" y="82" width="34" height="124" fill="#D9EEE5"/>
+      <rect x="280" y="94" width="14" height="14" rx="3.5" fill="none" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.8"/><rect x="280" y="120" width="14" height="14" rx="3.5" fill="none" stroke="#1A1A1A" stroke-opacity="0.5" stroke-width="1.8"/><rect x="280" y="146" width="14" height="14" rx="3.5" fill="none" stroke="#1A1A1A" stroke-opacity="0.5" stroke-width="1.8"/><rect x="280" y="172" width="14" height="14" rx="3.5" fill="none" stroke="#1A1A1A" stroke-opacity="0.5" stroke-width="1.8"/>
+      <rect x="270" y="206" width="230" height="20" fill="#D9EEE5"/>
+      <text x="280" y="220" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="10" fill="#1A1A1A">⎇ main</text>
+      <text x="490" y="220" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="10" fill="#1A1A1A" text-anchor="end">◐ Vue</text>
+      <rect x="270" y="81" width="230" height="1" fill="#42B883"/>
+      <rect x="303" y="82" width="1" height="124" fill="#42B8838C"/>
+      <rect x="270" y="206" width="230" height="1" fill="#42B883"/>
+    </g>
+    <rect x="270.5" y="56.5" width="229" height="169" rx="9.5" fill="none" stroke="#42B883"/>
+  </g><text x="260" y="268" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#C9C9D6" text-anchor="middle">Native neon · Classic · Light · Paper</text></svg>

@@ -1,8 +1,9 @@
 import * as vscode from "vscode";
 import { ALL_AREAS, Area, ColorCustomizations, managedKeys, mergeCustomizations } from "./areas";
 import { detectProject } from "./detection";
+import { NEON_LEVELS, NeonLevel } from "./noir";
 import { Rule, WindowTitleMode, parseRules, sameJson } from "./choice";
-import { AccentMode, BarColor, COLOR_STYLES, ColorStyle, StyledPreset, ThemeVariant, resolvePresets } from "./presets";
+import { AccentMode, BarColor, COLOR_STYLES, ColorStyle, DEFAULT_STYLE, StyledPreset, ThemeVariant, resolvePresets } from "./presets";
 
 // ---------------------------------------------------------------------------
 // Ajustes de ColorVibe
@@ -48,8 +49,8 @@ export const settings = {
     return this.section.get<boolean>("showStatusBarItem", true);
   },
   style(): ColorStyle {
-    const value = this.section.get<string>("style", "vibrant");
-    return (COLOR_STYLES as readonly string[]).includes(value) ? (value as ColorStyle) : "vibrant";
+    const value = this.section.get<string>("style", DEFAULT_STYLE);
+    return (COLOR_STYLES as readonly string[]).includes(value) ? (value as ColorStyle) : DEFAULT_STYLE;
   },
   setStyle(style: ColorStyle): Thenable<void> {
     return this.section.update("style", style, vscode.ConfigurationTarget.Global);
@@ -72,6 +73,13 @@ export const settings = {
   windowTitle(): WindowTitleMode {
     const value = this.section.get<string>("windowTitle", "off");
     return value === "emoji" || value === "emojiAndName" ? value : "off";
+  },
+  neon(): NeonLevel {
+    const value = this.section.get<string>("neon", "native");
+    return (NEON_LEVELS as readonly string[]).includes(value) ? (value as NeonLevel) : "native";
+  },
+  setNeon(level: NeonLevel): Thenable<void> {
+    return this.section.update("neon", level, vscode.ConfigurationTarget.Global);
   },
   respectHighContrast(): boolean {
     return this.section.get<boolean>("respectHighContrast", true);
