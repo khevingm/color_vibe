@@ -75,5 +75,7 @@
   "neutral background": "fondo neutro",
   "ColorVibe includes Noir, an editor theme made to pair with your project colors.": "ColorVibe incluye Noir, un tema del editor hecho para combinar con los colores de tus proyectos.",
   "Try it": "Probar",
-  "No, thanks": "No, gracias"
+  "No, thanks": "No, gracias",
+  "Reload Window": "Recargar ventana",
+  "ColorVibe applied the theme, but couldn't save the neon level yet. Reload the window to finish updating ColorVibe.": "ColorVibe aplicó el tema, pero aún no pudo guardar el nivel de neón. Recarga la ventana para terminar de actualizar ColorVibe."
 }

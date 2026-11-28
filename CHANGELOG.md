@@ -2,7 +2,19 @@
 
 All notable changes to ColorVibe are documented in this file.
 
-## [Unreleased]
+## [2.1.1]
+
+### Added
+- A **Sponsor** button on the Marketplace and in VS Code. ColorVibe stays free; if it helps you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/khevinmarcelo).
+
+### Fixed
+- The *Leer en español* / *Read in English* links in the Marketplace description led to a 404 page.
+- Choosing a Noir theme right after updating ColorVibe could fail with "colorvibe.neon is not a registered configuration". The theme now always applies, and ColorVibe asks you to reload the window to finish the update.
+
+### Changed
+- Native neon keeps the vivid syntax colors of the Classic variant. The neon effect now comes from the interface (cursor, selection, suggestions and bracket highlights) and the slightly dimmed neutral text, so letters no longer look washed out as the neon level goes up.
+
+## [2.1.0]
 
 ### Added
 - **ColorVibe Noir theme**, made to pair with ColorVibe: neutral black background, sunset orange or rose as the main color, cool tones for the rest of the syntax, and two light variants on tinted backgrounds: *Noir Light* (neutral pearl) and *Noir Paper* (warm porcelain, easy on the eyes). Every syntax color meets at least 6:1 contrast.

@@ -30,6 +30,8 @@ export function themeVariant(): ThemeVariant {
     : "dark";
 }
 
+let neonOverride: NeonLevel | undefined;
+
 export const settings = {
   get section() {
     return vscode.workspace.getConfiguration("colorvibe");
@@ -75,11 +77,19 @@ export const settings = {
     return value === "emoji" || value === "emojiAndName" ? value : "off";
   },
   neon(): NeonLevel {
+    if (neonOverride) {
+      return neonOverride;
+    }
     const value = this.section.get<string>("neon", "native");
     return (NEON_LEVELS as readonly string[]).includes(value) ? (value as NeonLevel) : "native";
   },
-  setNeon(level: NeonLevel): Thenable<void> {
-    return this.section.update("neon", level, vscode.ConfigurationTarget.Global);
+  async setNeon(level: NeonLevel): Promise<void> {
+    await this.section.update("neon", level, vscode.ConfigurationTarget.Global);
+    neonOverride = undefined;
+  },
+  /** Nivel de neón solo para esta sesión, cuando no se pudo guardar el ajuste. */
+  overrideNeon(level: NeonLevel): void {
+    neonOverride = level;
   },
   respectHighContrast(): boolean {
     return this.section.get<boolean>("respectHighContrast", true);

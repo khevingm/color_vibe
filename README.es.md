@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Cada proyecto con su propio color. Encuentra la ventana correcta al instante.</b><br>
-  <a href="README.md">Read in English</a>
+  <a href="https://github.com/khevingm/color_vibe/blob/main/README.md">Read in English</a>
 </p>
 
 ---
@@ -117,6 +117,12 @@ Prioridad: tu elección en el selector, luego `.colorvibe.json` y luego las regl
 ## Comentarios
 
 ¿Encontraste un error o quieres que se detecte tu tecnología? [Abre un issue](https://github.com/khevingm/color_vibe/issues).
+
+## Apoya ColorVibe
+
+ColorVibe y el tema Noir son gratis, y los desarrollo en mi tiempo libre. Si te son útiles, puedes invitarme un café. Así sigo sumando funciones, correcciones y temas. ¡Gracias! ☕
+
+[![Apóyame en Ko-fi](https://img.shields.io/badge/Ap%C3%B3yame%20en%20Ko--fi-72A4F2?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/khevinmarcelo)
 
 ## Licencia
 

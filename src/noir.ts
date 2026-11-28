@@ -129,19 +129,12 @@ export function noirPalette(protagonist: Protagonist, mode: NoirMode): NoirPalet
       punctuation: "#9A9AA3",
     };
   }
-  // Neón nativo: núcleo claro en los colores y texto neutro más tenue, para
-  // que los colores sean lo más luminoso de la pantalla.
+  // Neón nativo: los mismos colores saturados de Classic (aclararlos los
+  // volvía pastel) y el texto neutro más tenue, para que los colores sean lo
+  // que más resalta. El efecto neón está en la interfaz (ver buildNoirTheme).
   return {
-    ...DARK_BASE,
+    ...noirPalette(protagonist, "classic"),
     fg: "#C9C9CF",
-    accent: rose ? "#FF6B9D" : "#FF9660",
-    keyword: rose ? "#FF94BA" : "#FFB088",
-    operator: rose ? "#FFB088" : "#FF94BA",
-    number: "#FFD58A",
-    func: "#8FD3FF",
-    string: "#C6EC9E",
-    type: "#95EBDF",
-    property: "#D7BDFF",
     punctuation: "#8A8A93",
   };
 }

@@ -150,13 +150,37 @@ export async function chooseTheme(state: vscode.Memento, glow: GlowController): 
     // Guarda el tema anterior para poder volver a él.
     await state.update(PREVIOUS_THEME_KEY, original);
   }
-  if (choice.level && choice.level !== settings.neon()) {
-    await settings.setNeon(choice.level);
-  }
+  // Primero el tema: si guardar el nivel de neón falla, el tema igual cambia.
   if (currentTheme() !== choice.variant.id) {
     await setTheme(choice.variant.id);
   }
+  if (choice.level && choice.level !== settings.neon()) {
+    await saveNeonLevel(choice.level);
+  }
+  // Recalcula el brillo con el nivel ya guardado (o recordado en la sesión).
+  glow.setPreview(undefined);
   vscode.window.setStatusBarMessage(`$(check) ColorVibe: ${choice.variant.id}`, 3000);
+}
+
+/**
+ * Guarda el nivel de neón. Justo después de actualizar la extensión, VS Code
+ * puede no tener registrado aún `colorvibe.neon` hasta recargar la ventana; en
+ * ese caso el nivel se recuerda durante la sesión y se sugiere recargar.
+ */
+async function saveNeonLevel(level: NeonLevel): Promise<void> {
+  try {
+    await settings.setNeon(level);
+  } catch {
+    settings.overrideNeon(level);
+    const reload = vscode.l10n.t("Reload Window");
+    const action = await vscode.window.showWarningMessage(
+      vscode.l10n.t("ColorVibe applied the theme, but couldn't save the neon level yet. Reload the window to finish updating ColorVibe."),
+      reload
+    );
+    if (action === reload) {
+      await vscode.commands.executeCommand("workbench.action.reloadWindow");
+    }
+  }
 }
 
 /**

@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Every project gets its own color. Spot the right window instantly.</b><br>
-  <a href="README.es.md">Leer en español</a>
+  <a href="https://github.com/khevingm/color_vibe/blob/main/README.es.md">Leer en español</a>
 </p>
 
 ---
@@ -117,6 +117,12 @@ Priority: your own choice in the picker, then `.colorvibe.json`, then folder rul
 ## Feedback
 
 Found a bug or want your stack detected? [Open an issue](https://github.com/khevingm/color_vibe/issues).
+
+## Support ColorVibe
+
+ColorVibe and the Noir theme are free, and I work on them in my free time. If they help you, you can buy me a coffee. It keeps new features, fixes and themes coming. Thank you! ☕
+
+[![Support me on Ko-fi](https://img.shields.io/badge/Support%20me%20on%20Ko--fi-72A4F2?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/khevinmarcelo)
 
 ## License
 

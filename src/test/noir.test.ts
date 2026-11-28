@@ -38,12 +38,13 @@ suite("noir", () => {
     assert.deepStrictEqual(declared, NOIR_VARIANTS.map((v) => [v.id, v.path, v.uiTheme]));
   });
 
-  test("el neón nativo es más luminoso que Classic y atenúa el texto", () => {
+  test("el neón nativo mantiene los colores vivos de Classic y atenúa el texto", () => {
     for (const p of ["sunset", "rose"] as const) {
-      const neon = paletteContrast(noirPalette(p, "neon"));
-      const classic = paletteContrast(noirPalette(p, "classic"));
-      assert.ok(neon.keyword > classic.keyword);
-      assert.ok(neon.fg < classic.fg);
+      const neon = noirPalette(p, "neon");
+      const classic = noirPalette(p, "classic");
+      assert.strictEqual(neon.keyword, classic.keyword);
+      assert.strictEqual(neon.string, classic.string);
+      assert.ok(paletteContrast(neon).fg < paletteContrast(classic).fg);
     }
   });
 

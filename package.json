@@ -2,7 +2,7 @@
   "name": "colorvibe",
   "displayName": "ColorVibe — Project Window Colors",
   "description": "%description%",
-  "version": "2.0.1",
+  "version": "2.1.1",
   "publisher": "khevingm",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -13,6 +13,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/khevingm/color_vibe"
+  },
+  "sponsor": {
+    "url": "https://ko-fi.com/khevinmarcelo"
   },
   "bugs": {
     "url": "https://github.com/khevingm/color_vibe/issues"
